@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiToDoLab3.MainPage"
+    x:Name="TodoListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#0F172A">
+
+    <!-- Ресурсы, указание цветов -->
+    <ContentPage.Resources>
+        <Color x:Key="PrimaryBlue">#2563EB</Color>
+        <Color x:Key="PrimaryBlueDark">#1D4ED8</Color>
+        <Color x:Key="LightBlue">#E0F2FE</Color>
+        <Color x:Key="TextPrimary">#E5E7EB</Color>
+        <Color x:Key="TextSecondary">#9CA3AF</Color>
+    </ContentPage.Resources>
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,*">
+
+        <!-- Поле ввода и кнопка добавления задачи -->
+        <Grid Row="0"
+              ColumnDefinitions="*,Auto"
+              Margin="0,0,0,16">
+
+            <Frame Grid.Column="0"
+                   HasShadow="False"
+                   Padding="10,6"
+                   BackgroundColor="#1F2937"
+                   CornerRadius="8">
+                <Entry
+                    Text="{Binding NewTitle}"
+                    Placeholder="Заголовок задачи"
+                    PlaceholderColor="{StaticResource TextSecondary}"
+                    TextColor="{StaticResource TextPrimary}"
+                    BackgroundColor="Transparent"
+                    FontSize="14" />
+            </Frame>
+
+            <Button Grid.Column="1"
+                    Command="{Binding AddTodoCommand}"
+                    Text="+"
+                    FontSize="22"
+                    BackgroundColor="{StaticResource PrimaryBlue}"
+                    TextColor="White"
+                    CornerRadius="28"
+                    WidthRequest="56"
+                    HeightRequest="56"
+                    Margin="10,0,0,0" />
+        </Grid>
+
+        <!-- Стили для  списка задач -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Todos}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <!-- Фиксированная высота строки и выравнивание по центру -->
+                    <Grid Padding="0,4"
+                          ColumnDefinitions="Auto,*,Auto"
+                          HeightRequest="40"
+                          VerticalOptions="Center">
+
+                        <!-- Чекбокс выполнения -->
+                        <CheckBox Grid.Column="0"
+                                  HorizontalOptions="Center"
+                                  VerticalOptions="Center"
+                                  IsChecked="{Binding IsCompleted}" />
+
+                        <!-- Расположение текста задачи -->
+                        <Label Grid.Column="1"
+                               VerticalOptions="Center"
+                               Text="{Binding Title}"
+                               FontSize="14"
+                               TextColor="{StaticResource TextPrimary}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsCompleted}"
+                                             Value="True">
+                                    <Setter Property="TextDecorations"
+                                            Value="Strikethrough" />
+                                    <Setter Property="TextColor"
+                                            Value="{StaticResource TextSecondary}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <!-- Кнопка удаления -->
+                        <Button Grid.Column="2"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                Text="🗑"
+                                BackgroundColor="Transparent"
+                                TextColor="{StaticResource TextSecondary}"
+                                Command="{Binding Source={x:Reference TodoListPage},
+                                                  Path=BindingContext.DeleteTodoCommand}"
+                                CommandParameter="{Binding .}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
+
+

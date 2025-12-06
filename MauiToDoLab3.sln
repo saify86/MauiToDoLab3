@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36511.14 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiToDoLab3", "MauiToDoLab3\MauiToDoLab3.csproj", "{A26944E5-D83A-49C4-990B-B237AB5161C4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A26944E5-D83A-49C4-990B-B237AB5161C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A26944E5-D83A-49C4-990B-B237AB5161C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A26944E5-D83A-49C4-990B-B237AB5161C4}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{A26944E5-D83A-49C4-990B-B237AB5161C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A26944E5-D83A-49C4-990B-B237AB5161C4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A26944E5-D83A-49C4-990B-B237AB5161C4}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F7EF0E50-69AA-421D-9F3E-E1EAFF7FEABA}
+	EndGlobalSection
+EndGlobal
